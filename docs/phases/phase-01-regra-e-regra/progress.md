@@ -1,0 +1,91 @@
+# phase-01-regra-e-regra — Progress
+
+**Status:** in_progress
+**SIs:** 1/17 completed
+
+### SI-01.1 — Infra: preparar o projeto
+- **Status:** completed
+- **Tests:** no tests
+- **Observations:**
+  - Criado também `.python-version` (3.12), fora do plano: sem ele o `uv` pode escolher uma versão do Python mais nova, ainda não testada.
+  - `uv sync` conferido em clone temporário com os arquivos desta SI copiados por cima, porque eles ainda não estão commitados.
+
+### SI-01.2 — Criar o banco do domínio e a restauração
+- **Status:** pending
+- **Tests:** —
+- **Observations:** none
+
+### SI-01.3 — Gravar reservas com exclusividade
+- **Status:** pending
+- **Tests:** —
+- **Observations:** none
+
+### SI-01.4 — Gravar autorizações de visitantes
+- **Status:** pending
+- **Tests:** —
+- **Observations:** none
+
+### SI-01.5 — Expor as tools de reservas
+- **Status:** pending
+- **Tests:** —
+- **Observations:** none
+
+### SI-01.6 — Expor as tools de visitantes
+- **Status:** pending
+- **Tests:** —
+- **Observations:** none
+
+### SI-01.7 — Montar o agente principal e os especialistas
+- **Status:** pending
+- **Tests:** —
+- **Observations:** none
+
+### SI-01.8 — Calcular as confirmações pendentes
+- **Status:** pending
+- **Tests:** —
+- **Observations:** none
+
+### SI-01.9 — Executar mensagens e aprovações
+- **Status:** pending
+- **Tests:** —
+- **Observations:** none
+
+### SI-01.10 — Tratar a falha do modelo
+- **Status:** pending
+- **Tests:** —
+- **Observations:** none
+
+### SI-01.11 — Subir a API com sessões e verificação
+- **Status:** pending
+- **Tests:** —
+- **Observations:** none
+
+### SI-01.12 — Expor mensagens e confirmações
+- **Status:** pending
+- **Tests:** —
+- **Observations:** none
+
+### SI-01.13 — Consultar o regulamento sob demanda
+- **Status:** pending
+- **Tests:** —
+- **Observations:** none
+
+### SI-01.14 — Provar isolamento e disputa pela API
+- **Status:** pending
+- **Tests:** —
+- **Observations:** none
+
+### SI-01.15 — Provar a continuidade após o reinício
+- **Status:** pending
+- **Tests:** —
+- **Observations:** none
+
+### SI-01.16 — Automatizar o fluxo do avaliador com o Gemini
+- **Status:** pending
+- **Tests:** —
+- **Observations:** none
+
+### SI-01.17 — Documentar e conferir em clone limpo
+- **Status:** pending
+- **Tests:** —
+- **Observations:** none
