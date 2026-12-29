@@ -1,7 +1,7 @@
 # phase-01-regra-e-regra — Progress
 
 **Status:** in_progress
-**SIs:** 1/17 completed
+**SIs:** 2/17 completed
 
 ### SI-01.1 — Infra: preparar o projeto
 - **Status:** completed
@@ -11,9 +11,12 @@
   - `uv sync` conferido em clone temporário com os arquivos desta SI copiados por cima, porque eles ainda não estão commitados.
 
 ### SI-01.2 — Criar o banco do domínio e a restauração
-- **Status:** pending
-- **Tests:** —
-- **Observations:** none
+- **Status:** completed
+- **Tests:** 21 passing
+- **Observations:**
+  - Criado também `tests/conftest.py`, fora da tabela de testes: isola os bancos num diretório temporário e remove as chaves do Gemini do ambiente.
+  - A restauração apaga todas as tabelas de `var/aurora.db`, inclusive as que um esquema antigo tenha e o atual não.
+  - Restauração testada com outra conexão aberta no banco; com a API no ar, fica para a SI-01.15.
 
 ### SI-01.3 — Gravar reservas com exclusividade
 - **Status:** pending
