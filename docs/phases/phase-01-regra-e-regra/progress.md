@@ -1,7 +1,7 @@
 # phase-01-regra-e-regra — Progress
 
 **Status:** in_progress
-**SIs:** 10/17 completed
+**SIs:** 11/17 completed
 
 ### SI-01.1 — Infra: preparar o projeto
 - **Status:** completed
@@ -74,9 +74,12 @@
   - `tests/test_execucao.py` rodou de novo: 9 passing.
 
 ### SI-01.11 — Subir a API com sessões e verificação
-- **Status:** pending
-- **Tests:** —
-- **Observations:** none
+- **Status:** completed
+- **Tests:** 21 passing
+- **Observations:**
+  - O diretório dos bancos é trocado por `AURORA_VAR_DIR`, não por parâmetro da fábrica; o modelo é parâmetro de `criar_app`.
+  - Os testes comparam os visitantes iniciais com `dados/`, sem copiar nomes para o código.
+  - A API também subiu com o `uvicorn` em banco temporário: `201`, `404` e `200` conferidos por `curl`.
 
 ### SI-01.12 — Expor mensagens e confirmações
 - **Status:** pending
