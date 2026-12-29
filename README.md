@@ -190,3 +190,15 @@ uv run python scripts/avaliador.py
 ```
 
 Percorre os passos 1 a 14 do enunciado com o Gemini real e gasta cota da sua chave. Pare a API antes, porque o script sobe a própria na porta 8000. Ele usa bancos temporários, e o seu `var/` não muda. Para usar outra porta, defina `AVALIADOR_PORTA`.
+
+### 6. Exemplo em um chat (opcional)
+
+A entrega é só a API. Para testá-la conversando, ela foi ligada a um [Open WebUI](https://openwebui.com) local por uma ponte que fica fora deste repositório. Cada "Aurora" do seletor é um apartamento, com sessão própria na API, mesmo dentro do mesmo chat. As respostas são do Gemini real.
+
+O 101 reserva o salão. A resposta abaixo só veio depois da aprovação em uma janela, que a ponte envia pela rota de confirmações:
+
+![O apartamento 101 reserva o salão de festas para 20/04/2031 e recebe o código da reserva](docs/imagens/reserva.png)
+
+Em seguida, o 102 pede a mesma data e só fica sabendo que ela está ocupada. O 301 tenta cancelar a reserva do 101 e não consegue. O 302 pergunta o horário da piscina, respondido com base no regulamento:
+
+![O 102 encontra a data ocupada, o 301 não consegue cancelar a reserva do 101 e o 302 recebe o horário da piscina](docs/imagens/isolamento-e-regulamento.png)
