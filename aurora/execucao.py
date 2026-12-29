@@ -13,7 +13,7 @@ from google.adk.sessions import Session
 from google.adk.sessions.sqlite_session_service import SqliteSessionService
 from google.genai import types
 
-from aurora import config, confirmacoes
+from aurora import config, confirmacoes, falhas
 from aurora.agentes import NOME_APP, montar_app
 
 USUARIO = "morador"
@@ -40,7 +40,9 @@ class Atendimento:
         caminho = config.caminho_sessoes()
         caminho.parent.mkdir(parents=True, exist_ok=True)
         self._sessoes = SqliteSessionService(str(caminho))
-        self._runner = Runner(app=montar_app(modelo), session_service=self._sessoes)
+        app = montar_app(modelo)
+        self._principal = app.root_agent
+        self._runner = Runner(app=app, session_service=self._sessoes)
         # hazard: a trava só existe na memória deste processo. Com mais de um
         # processo, duas aprovações iguais poderiam passar pela checagem.
         # why: referência fraca, para a trava sumir quando ninguém a usa.
@@ -71,7 +73,9 @@ class Atendimento:
             if confirmacao_id not in {p.id for p in pendentes}:
                 raise ConfirmacaoNaoPendente(confirmacao_id)
             return await self._executar(
-                sessao_id, confirmacoes.montar_resposta(confirmacao_id, confirmado)
+                sessao_id,
+                confirmacoes.montar_resposta(confirmacao_id, confirmado),
+                negado=not confirmado,
             )
 
     def _trava(self, sessao_id: str) -> asyncio.Lock:
@@ -85,16 +89,50 @@ class Atendimento:
             raise SessaoInexistente(sessao_id)
         return sessao
 
-    async def _executar(self, sessao_id: str, mensagem: types.Content) -> Resposta:
+    async def _executar(
+        self, sessao_id: str, mensagem: types.Content, negado: bool = False
+    ) -> Resposta:
+        novos: list[Event] = []
         execucao = self._runner.run_async(
             user_id=USUARIO, session_id=sessao_id, new_message=mensagem
         )
-        async with aclosing(execucao):
-            novos = [evento async for evento in execucao]
+        try:
+            async with aclosing(execucao):
+                async for evento in execucao:
+                    novos.append(evento)
+        except Exception as erro:
+            motivo = falhas.motivo_da_excecao(erro, novos, self._agente_existe)
+            # invariant: defeito nosso sobe como está, sem virar falha do modelo.
+            if motivo is None:
+                raise
+            texto = self._relatar_falha(sessao_id, motivo, novos, negado, erro)
+        else:
+            texto = _texto_final(novos)
+            motivo = falhas.motivo_dos_eventos(novos, texto)
+            if motivo:
+                texto = self._relatar_falha(sessao_id, motivo, novos, negado)
         return Resposta(
-            texto=_texto_final(novos),
+            texto=texto,
             pendentes=confirmacoes.pendentes(await self.eventos(sessao_id)),
         )
+
+    def _agente_existe(self, nome: str) -> bool:
+        return self._principal.find_agent(nome) is not None
+
+    @staticmethod
+    def _relatar_falha(
+        sessao_id: str,
+        motivo: str,
+        eventos: list[Event],
+        negado: bool,
+        causa: Exception | None = None,
+    ) -> str:
+        """Devolve o que as tools já fizeram; sem resultado, levanta a falha."""
+        falhas.registrar(sessao_id, motivo)
+        textos = falhas.textos_dos_resultados(eventos, negado)
+        if not textos:
+            raise falhas.FalhaDoModelo(motivo) from causa
+        return "\n".join(textos)
 
 
 def _texto_final(eventos: Iterable[Event]) -> str:

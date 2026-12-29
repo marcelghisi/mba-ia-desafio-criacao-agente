@@ -1,7 +1,7 @@
 # phase-01-regra-e-regra — Progress
 
 **Status:** in_progress
-**SIs:** 9/17 completed
+**SIs:** 10/17 completed
 
 ### SI-01.1 — Infra: preparar o projeto
 - **Status:** completed
@@ -64,9 +64,14 @@
   - Se o modelo falhar, a exceção ainda sobe sem tratamento; isso é da SI-01.10.
 
 ### SI-01.10 — Tratar a falha do modelo
-- **Status:** pending
-- **Tests:** —
-- **Observations:** none
+- **Status:** completed
+- **Tests:** 34 passing
+- **Observations:**
+  - Transferência para agente inexistente conta como falha do modelo; decisão do usuário, fora do catálogo de erros do plano. É reconhecida pelo destino nos eventos, não pelo texto do `ValueError`.
+  - O ADK registrava no log a exceção do Gemini com o texto dela; um filtro em `aurora/falhas.py` tira esse detalhe em dois loggers do ADK 2.17.1. Conferir ao trocar de versão.
+  - O ADK grava a mensagem da exceção como evento da sessão, então ela aparece na rota de eventos (SI-01.11).
+  - `httpx` e `httpx2` são importados direto e chegam como dependências do `google-genai`; não estão no `pyproject.toml`.
+  - `tests/test_execucao.py` rodou de novo: 9 passing.
 
 ### SI-01.11 — Subir a API com sessões e verificação
 - **Status:** pending
