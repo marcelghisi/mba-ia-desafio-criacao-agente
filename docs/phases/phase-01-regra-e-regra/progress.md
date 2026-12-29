@@ -1,7 +1,7 @@
 # phase-01-regra-e-regra — Progress
 
 **Status:** in_progress
-**SIs:** 12/17 completed
+**SIs:** 13/17 completed
 
 ### SI-01.1 — Infra: preparar o projeto
 - **Status:** completed
@@ -90,9 +90,13 @@
   - `tests/test_api_sessoes.py` rodou de novo: 14 passing.
 
 ### SI-01.13 — Consultar o regulamento sob demanda
-- **Status:** pending
-- **Tests:** —
-- **Observations:** none
+- **Status:** completed
+- **Tests:** 21 passing
+- **Observations:**
+  - A resposta do especialista vai para os eventos: se o Gemini citar nela trecho de outro capítulo, o código não barra. Conferir com o modelo real na SI-01.16.
+  - Resposta vazia dentro do `regulamento` também conta como falha do modelo.
+  - `tests/test_agentes.py` foi atualizado: o principal agora vê a tool `regulamento`. Rodou de novo: 12 passing; `tests/test_falhas.py`: 34 passing.
+  - O `AgentTool` do ADK 2.17.1 emite um aviso de depreciação interno (`plugins`), sem efeito aqui.
 
 ### SI-01.14 — Provar isolamento e disputa pela API
 - **Status:** pending

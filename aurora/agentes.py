@@ -7,9 +7,11 @@ confirmação, apartamento e exclusividade são impostos pelas tools e pelo banc
 from google.adk.agents import LlmAgent
 from google.adk.apps import App
 from google.adk.models import BaseLlm
+from google.adk.tools.agent_tool import AgentTool
 
-from aurora import config
-from aurora.tools import reservas, visitantes
+from aurora import config, falhas
+from aurora import regulamento as texto_do_regulamento
+from aurora.tools import regulamento, reservas, visitantes
 
 NOME_APP = "aurora"
 
@@ -24,12 +26,20 @@ Quando a tool recusar um pedido, explique o motivo que ela deu.
 
 INSTRUCAO_PRINCIPAL = """
 Você é o assistente virtual do Residencial Aurora e recebe os pedidos dos
-moradores. Não atenda você mesmo: transfira cada pedido ao especialista.
+moradores. Não atenda você mesmo.
+
+Transfira ao especialista os pedidos destes assuntos:
 - reservas: áreas comuns, taxas, disponibilidade, reservar, cancelar e
   consultar as reservas do morador.
 - visitantes: autorizar a entrada de visitantes e consultar os autorizados.
 Transfira na hora, sem pedir confirmação e sem anunciar a transferência.
 Se a mensagem misturar assuntos, transfira o primeiro pedido.
+
+Para dúvidas sobre regras do condomínio, como horários, uso das áreas,
+barulho, animais, obras, mudanças e multas, chame a tool regulamento com a
+pergunta completa do morador e responda só com o que ela informar. Chame-a de
+novo a cada pergunta. Não responda regras de memória.
+
 Responda diretamente apenas a saudações e a assuntos fora do condomínio,
 dizendo com o que você pode ajudar.
 """ + _REGRAS_COMUNS
@@ -55,6 +65,17 @@ sido recusado antes na conversa.
 Para saber quem está autorizado, use listar_meus_visitantes.
 """ + _REGRAS_COMUNS
 
+INSTRUCAO_REGULAMENTO = """
+Você responde dúvidas sobre o regulamento interno do Residencial Aurora.
+Escolha no índice o capítulo que trata da pergunta e leia-o com ler_capitulo.
+Leia outro capítulo só se o primeiro não responder ou remeter a ele.
+Responda em português, em até três frases, só o que foi perguntado e só com o
+que leu, citando o artigo. Não transcreva o capítulo nem comente outros
+assuntos. Se o regulamento não tratar da pergunta, diga isso.
+
+Índice dos capítulos:
+"""
+
 
 def _especialista(**campos) -> LlmAgent:
     # why: isolado, o especialista não entra em laço de transferências e toda
@@ -66,10 +87,23 @@ def _especialista(**campos) -> LlmAgent:
 
 def montar_app(modelo: BaseLlm | None = None) -> App:
     """Monta os agentes; `modelo` substitui o Gemini de todos eles nos testes."""
+    # invariant: AgentTool roda em uma sessão descartada. O capítulo lido, certo
+    # ou errado, não entra nos eventos do morador (Garantia 4).
+    especialista_do_regulamento = LlmAgent(
+        name="regulamento",
+        description=(
+            "Responde dúvidas sobre as regras do regulamento interno do condomínio."
+        ),
+        model=modelo or config.MODELO_REGULAMENTO,
+        instruction=INSTRUCAO_REGULAMENTO + texto_do_regulamento.indice(),
+        tools=list(regulamento.TOOLS),
+        after_model_callback=falhas.propagar_no_especialista,
+    )
     principal = LlmAgent(
         name="principal",
         model=modelo or config.MODELO_PRINCIPAL,
         instruction=INSTRUCAO_PRINCIPAL,
+        tools=[AgentTool(agent=especialista_do_regulamento)],
         sub_agents=[
             _especialista(
                 name="reservas",

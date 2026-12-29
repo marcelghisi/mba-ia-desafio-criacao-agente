@@ -6,6 +6,7 @@ from collections.abc import Callable, Iterable
 import httpx
 import httpx2
 from google.adk.events import Event
+from google.adk.models import LlmResponse
 from google.genai import errors
 
 from aurora import confirmacoes, reservas
@@ -54,6 +55,8 @@ def motivo_da_excecao(
     """Diz por que a exceção é falha do modelo; None quando ela é nossa."""
     # invariant: o motivo vai para o log. Só tipo e código, nunca a mensagem da
     # exceção, que pode trazer trechos da conversa.
+    if isinstance(erro, FalhaDoModelo):
+        return str(erro)
     if isinstance(erro, errors.APIError):
         return f"{type(erro).__name__} {erro.code}"
     if isinstance(erro, _ERROS_DO_GEMINI):
@@ -76,6 +79,24 @@ def motivo_dos_eventos(eventos: list[Event], texto: str) -> str | None:
     if not texto and not confirmacoes.pendentes(eventos):
         return "resposta vazia"
     return None
+
+
+def propagar_no_especialista(
+    callback_context: object, llm_response: LlmResponse
+) -> None:
+    """Callback de um agente usado como AgentTool: falha vira exceção."""
+    # why: o AgentTool entregaria a mensagem de erro, ou um texto vazio, ao
+    # agente principal como se fosse a resposta do especialista.
+    if llm_response.error_code:
+        raise FalhaDoModelo(f"error_code {llm_response.error_code}")
+    if llm_response.partial:
+        return
+    partes = llm_response.content.parts if llm_response.content else None
+    if not any(
+        parte.function_call or (parte.text and parte.text.strip() and not parte.thought)
+        for parte in partes or []
+    ):
+        raise FalhaDoModelo("resposta vazia")
 
 
 def textos_dos_resultados(eventos: Iterable[Event], negado: bool) -> list[str]:

@@ -90,9 +90,9 @@ def test_cada_agente_so_enxerga_as_proprias_tools():
     )
     conversar(modelo, "reservas", "visitantes")
     assert tools_vistas(modelo) == [
-        {"transfer_to_agent"},
+        {"transfer_to_agent", "regulamento"},
         TOOLS_RESERVAS,
-        {"transfer_to_agent"},
+        {"transfer_to_agent", "regulamento"},
         TOOLS_VISITANTES,
     ]
 
@@ -124,9 +124,12 @@ def test_app_usa_os_modelos_configurados_e_nao_retoma_execucao():
     app = montar_app()
     assert app.name == "aurora"
     assert app.resumability_config is None
-    modelos = {a.name: a.model for a in [app.root_agent, *app.root_agent.sub_agents]}
+    [regulamento] = [tool.agent for tool in app.root_agent.tools]
+    agentes = [app.root_agent, *app.root_agent.sub_agents, regulamento]
+    modelos = {agente.name: agente.model for agente in agentes}
     assert modelos == {
         "principal": config.MODELO_PRINCIPAL,
         "reservas": config.MODELO_RESERVAS,
         "visitantes": config.MODELO_VISITANTES,
+        "regulamento": config.MODELO_REGULAMENTO,
     }
