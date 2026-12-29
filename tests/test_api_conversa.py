@@ -2,64 +2,14 @@ import pytest
 from fastapi.testclient import TestClient
 from google.genai import errors
 from modelo_falso import ModeloFalso, chamada, texto, transferir
+from morador import DATA, SALAO, Morador
 
 from aurora import reservas
 from aurora.api import criar_app
 
-SALAO = "salao-de-festas"
-DATA = "2031-05-10"
 VISITANTE = "Visitante de Teste"
 INDISPONIVEL = {"detail": "O assistente está indisponível no momento. Tente novamente."}
 SEM_PENDENCIA = {"detail": "Não existe confirmação pendente com esse id nesta sessão."}
-
-
-class Morador:
-    """Uma sessão da API, com o modelo falso programado a cada pedido."""
-
-    def __init__(self, cliente, modelo, apartamento="101"):
-        self.cliente = cliente
-        self.modelo = modelo
-        self.apartamento = apartamento
-        resposta = cliente.post("/sessoes", json={"apartamento": apartamento})
-        self.rota = f"/sessoes/{resposta.json()['session_id']}"
-
-    def dizer(self, mensagem, *respostas, status=200):
-        self.modelo.programar(*respostas)
-        resposta = self.cliente.post(f"{self.rota}/mensagens", json={"texto": mensagem})
-        assert resposta.status_code == status, resposta.text
-        assert self.modelo.restantes == 0
-        return resposta.json()
-
-    def responder(self, id_, confirmado, *respostas, status=200):
-        self.modelo.programar(*respostas)
-        resposta = self.cliente.post(
-            f"{self.rota}/confirmacoes", json={"id": id_, "confirmado": confirmado}
-        )
-        assert resposta.status_code == status, resposta.text
-        assert self.modelo.restantes == 0
-        return resposta.json()
-
-    def pedir_salao(self):
-        corpo = self.dizer(
-            "Reserve o salão",
-            transferir("reservas"),
-            chamada("reservar_area", area=SALAO, data=DATA),
-        )
-        [pendencia] = corpo["confirmacoes_pendentes"]
-        return pendencia
-
-    def listar(self, rota):
-        return self.cliente.get(f"/apartamentos/{self.apartamento}/{rota}").json()
-
-    @property
-    def salao_reservado(self):
-        return [(r["area"], r["data"]) for r in self.listar("reservas")].count(
-            (SALAO, DATA)
-        )
-
-    @property
-    def eventos(self):
-        return self.cliente.get(f"{self.rota}/eventos").json()
 
 
 @pytest.fixture

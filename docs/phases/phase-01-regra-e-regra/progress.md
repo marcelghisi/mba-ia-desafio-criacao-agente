@@ -1,7 +1,7 @@
 # phase-01-regra-e-regra — Progress
 
 **Status:** in_progress
-**SIs:** 13/17 completed
+**SIs:** 14/17 completed
 
 ### SI-01.1 — Infra: preparar o projeto
 - **Status:** completed
@@ -99,9 +99,13 @@
   - O `AgentTool` do ADK 2.17.1 emite um aviso de depreciação interno (`plugins`), sem efeito aqui.
 
 ### SI-01.14 — Provar isolamento e disputa pela API
-- **Status:** pending
-- **Tests:** —
-- **Observations:** none
+- **Status:** completed
+- **Tests:** 15 passing
+- **Observations:**
+  - Nenhum defeito revelado: o código do assistente não mudou nesta SI.
+  - O teste de disputa rodou 6 vezes seguidas, sem falha intermitente.
+  - Na API, as tools rodam no mesmo laço de eventos, então as gravações tendem a sair uma após a outra; a disputa direta no banco, com 20 threads, está em `tests/test_disputa.py` (SI-01.3).
+  - `Morador` foi movido de `tests/test_api_conversa.py` para `tests/morador.py`, e o modelo falso ganhou `eco`. `tests/test_api_conversa.py` rodou de novo: 21 passing.
 
 ### SI-01.15 — Provar a continuidade após o reinício
 - **Status:** pending

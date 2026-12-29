@@ -35,8 +35,23 @@ def erro(codigo, mensagem="falha programada"):
     return LlmResponse(error_code=codigo, error_message=mensagem)
 
 
+def eco(pedido):
+    """Repete ao morador tudo o que as tools entregaram ao modelo."""
+    retornos = [
+        str(parte.function_response.response)
+        for conteudo in pedido.contents
+        for parte in conteudo.parts or []
+        if parte.function_response
+    ]
+    return texto("\n".join(retornos))
+
+
 class ModeloFalso(BaseLlm):
-    """Entrega as respostas na ordem; uma exceção programada é levantada."""
+    """Entrega as respostas na ordem.
+
+    Uma exceção programada é levantada, e uma função recebe o pedido e devolve
+    a resposta.
+    """
 
     model: str = "modelo-falso"
     _respostas: list = PrivateAttr(default_factory=list)
@@ -64,4 +79,6 @@ class ModeloFalso(BaseLlm):
         resposta = self._respostas.pop(0)
         if isinstance(resposta, BaseException):
             raise resposta
+        if callable(resposta):
+            resposta = resposta(llm_request)
         yield resposta
