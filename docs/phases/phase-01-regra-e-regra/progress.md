@@ -1,7 +1,7 @@
 # phase-01-regra-e-regra — Progress
 
 **Status:** in_progress
-**SIs:** 15/17 completed
+**SIs:** 16/17 completed
 
 ### SI-01.1 — Infra: preparar o projeto
 - **Status:** completed
@@ -117,9 +117,15 @@
   - Um pedido pendente sobrevive à restauração e ainda pode ser aprovado, porque a restauração não toca nas sessões.
 
 ### SI-01.16 — Automatizar o fluxo do avaliador com o Gemini
-- **Status:** pending
-- **Tests:** —
-- **Observations:** none
+- **Status:** completed
+- **Tests:** no tests
+- **Observations:**
+  - Três execuções com o Gemini real, todas com os passos 1 a 14 aprovados: a primeira sozinha, as outras duas ao mesmo tempo, em portas diferentes (96 s e 104 s).
+  - A falha no meio do fluxo foi simulada com uma chave falsa: passos 3 a 14 saíram como não executados, com código de saída 1. Cota esgotada de verdade não foi testada.
+  - Com a porta 8000 ocupada, o script terminou com erro e nenhuma requisição chegou ao programa que a usava.
+  - Ao fim das execuções, as portas ficaram livres e o `var/` do repositório não foi criado.
+  - Fora do plano: `AVALIADOR_PORTA` troca a porta, e `.run/` traz configurações do IntelliJ, a pedido do usuário.
+  - As instruções dos agentes não precisaram de ajuste.
 
 ### SI-01.17 — Documentar e conferir em clone limpo
 - **Status:** pending
