@@ -1,7 +1,7 @@
 # phase-01-regra-e-regra — Progress
 
 **Status:** in_progress
-**SIs:** 11/17 completed
+**SIs:** 12/17 completed
 
 ### SI-01.1 — Infra: preparar o projeto
 - **Status:** completed
@@ -82,9 +82,12 @@
   - A API também subiu com o `uvicorn` em banco temporário: `201`, `404` e `200` conferidos por `curl`.
 
 ### SI-01.12 — Expor mensagens e confirmações
-- **Status:** pending
-- **Tests:** —
-- **Observations:** none
+- **Status:** completed
+- **Tests:** 21 passing
+- **Observations:**
+  - Corpo inválido recebe `422` antes da checagem da sessão: em sessão inexistente, só o corpo válido chega ao `404`.
+  - Espaços nas pontas de `texto` são removidos antes de chegar ao modelo.
+  - `tests/test_api_sessoes.py` rodou de novo: 14 passing.
 
 ### SI-01.13 — Consultar o regulamento sob demanda
 - **Status:** pending

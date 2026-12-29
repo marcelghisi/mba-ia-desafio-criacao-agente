@@ -8,10 +8,29 @@ from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from google.adk.models import BaseLlm
-from pydantic import BaseModel
+from pydantic import BaseModel, StrictBool, StringConstraints
 
 from aurora import banco, reservas, visitantes
-from aurora.execucao import Atendimento, SessaoInexistente
+from aurora.confirmacoes import Pendencia
+from aurora.execucao import (
+    Atendimento,
+    ConfirmacaoNaoPendente,
+    Resposta,
+    SessaoInexistente,
+)
+from aurora.falhas import FalhaDoModelo
+
+_ERROS: dict[type[Exception], tuple[int, str]] = {
+    SessaoInexistente: (404, "Sessão não encontrada."),
+    ConfirmacaoNaoPendente: (
+        409,
+        "Não existe confirmação pendente com esse id nesta sessão.",
+    ),
+    FalhaDoModelo: (
+        503,
+        "O assistente está indisponível no momento. Tente novamente.",
+    ),
+}
 
 
 class NovaSessao(BaseModel):
@@ -20,6 +39,22 @@ class NovaSessao(BaseModel):
 
 class SessaoCriada(BaseModel):
     session_id: str
+
+
+class Mensagem(BaseModel):
+    texto: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+
+
+class RespostaDeConfirmacao(BaseModel):
+    id: str
+    # invariant: só o booleano JSON aprova. "true", "sim" e 1 são recusados
+    # antes de chegar à pendência (Garantia 1).
+    confirmado: StrictBool
+
+
+class RespostaDaConversa(BaseModel):
+    resposta: str
+    confirmacoes_pendentes: list[Pendencia]
 
 
 def _atendimento(request: Request) -> Atendimento:
@@ -37,8 +72,15 @@ def _apartamento_existe(numero: str) -> bool:
     return linha is not None
 
 
-async def _sessao_inexistente(request: Request, erro: Exception) -> JSONResponse:
-    return JSONResponse({"detail": "Sessão não encontrada."}, status_code=404)
+async def _responder_erro(request: Request, erro: Exception) -> JSONResponse:
+    status, detalhe = _ERROS[type(erro)]
+    return JSONResponse({"detail": detalhe}, status_code=status)
+
+
+def _conversa(resposta: Resposta) -> RespostaDaConversa:
+    return RespostaDaConversa(
+        resposta=resposta.texto, confirmacoes_pendentes=resposta.pendentes
+    )
 
 
 def criar_app(modelo: BaseLlm | None = None) -> FastAPI:
@@ -53,7 +95,9 @@ def criar_app(modelo: BaseLlm | None = None) -> FastAPI:
         yield
 
     app = FastAPI(title="Residencial Aurora", lifespan=ciclo_de_vida)
-    app.add_exception_handler(SessaoInexistente, _sessao_inexistente)
+    # why: qualquer outra exceção é defeito nosso e continua sendo 500.
+    for tipo in _ERROS:
+        app.add_exception_handler(tipo, _responder_erro)
 
     @app.post("/sessoes", status_code=201)
     async def criar_sessao(
@@ -63,6 +107,20 @@ def criar_app(modelo: BaseLlm | None = None) -> FastAPI:
             raise HTTPException(422, "Apartamento não encontrado.")
         return SessaoCriada(
             session_id=await atendimento.criar_sessao(corpo.apartamento)
+        )
+
+    @app.post("/sessoes/{session_id}/mensagens")
+    async def enviar_mensagem(
+        session_id: str, corpo: Mensagem, atendimento: AtendimentoAtual
+    ) -> RespostaDaConversa:
+        return _conversa(await atendimento.enviar(session_id, corpo.texto))
+
+    @app.post("/sessoes/{session_id}/confirmacoes")
+    async def responder_confirmacao(
+        session_id: str, corpo: RespostaDeConfirmacao, atendimento: AtendimentoAtual
+    ) -> RespostaDaConversa:
+        return _conversa(
+            await atendimento.confirmar(session_id, corpo.id, corpo.confirmado)
         )
 
     @app.get("/sessoes/{session_id}/eventos")
