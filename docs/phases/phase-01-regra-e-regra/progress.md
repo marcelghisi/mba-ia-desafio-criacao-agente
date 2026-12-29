@@ -1,7 +1,7 @@
 # phase-01-regra-e-regra — Progress
 
 **Status:** in_progress
-**SIs:** 7/17 completed
+**SIs:** 8/17 completed
 
 ### SI-01.1 — Infra: preparar o projeto
 - **Status:** completed
@@ -49,9 +49,11 @@
   - O ADK avisa que o `App` transfere entre agentes sem `context_cache_config`. É só otimização de custo; nada foi configurado.
 
 ### SI-01.8 — Calcular as confirmações pendentes
-- **Status:** pending
-- **Tests:** —
-- **Observations:** none
+- **Status:** completed
+- **Tests:** 11 passing
+- **Observations:**
+  - O auxiliar `chamada` de `tests/modelo_falso.py` (SI-01.7) colidia com o argumento `nome` do visitante; o nome da tool passou a ser só posicional. `tests/test_agentes.py` rodou de novo: 12 passing.
+  - `montar_resposta` não confere se o `id` está pendente; a rota de confirmações precisa conferir antes (SI-01.12).
 
 ### SI-01.9 — Executar mensagens e aprovações
 - **Status:** pending

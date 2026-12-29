@@ -13,7 +13,7 @@ def texto(conteudo):
     return _do_modelo(types.Part(text=conteudo))
 
 
-def chamada(nome, **args):
+def chamada(nome, /, **args):
     return chamadas((nome, args))
 
 
