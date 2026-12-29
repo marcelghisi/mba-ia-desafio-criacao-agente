@@ -1,7 +1,7 @@
 # phase-01-regra-e-regra — Progress
 
 **Status:** in_progress
-**SIs:** 16/17 completed
+**SIs:** 17/17 completed
 
 ### SI-01.1 — Infra: preparar o projeto
 - **Status:** completed
@@ -128,6 +128,11 @@
   - As instruções dos agentes não precisaram de ajuste.
 
 ### SI-01.17 — Documentar e conferir em clone limpo
-- **Status:** pending
-- **Tests:** —
-- **Observations:** none
+- **Status:** completed
+- **Tests:** no tests
+- **Observations:**
+  - Clone local do commit `89b940f`, com o `README.md` novo copiado por cima, porque ele ainda não estava commitado. Falta repetir a partir do fork no GitHub, depois do push.
+  - No clone, com os comandos do README: a API subiu na porta 8000 com os dados iniciais, `uv run pytest` deu 247 passing e o fluxo do avaliador com o Gemini real aprovou os passos 1 a 14 em uma execução.
+  - Um script conferiu que cada arquivo e trecho citado em Garantias existe.
+  - `dados/` idêntico ao commit `be87e1d`. A chave do `.env` não aparece no histórico do Git, e o único arquivo `.env*` versionado é o `.env.example`.
+  - O README registra um limite da Garantia 4: a resposta do especialista do regulamento é escrita pelo modelo, e o código não a filtra.
