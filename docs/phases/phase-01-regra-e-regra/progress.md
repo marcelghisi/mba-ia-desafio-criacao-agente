@@ -1,7 +1,7 @@
 # phase-01-regra-e-regra — Progress
 
 **Status:** in_progress
-**SIs:** 6/17 completed
+**SIs:** 7/17 completed
 
 ### SI-01.1 — Infra: preparar o projeto
 - **Status:** completed
@@ -42,9 +42,11 @@
 - **Observations:** none
 
 ### SI-01.7 — Montar o agente principal e os especialistas
-- **Status:** pending
-- **Tests:** —
-- **Observations:** none
+- **Status:** completed
+- **Tests:** 12 passing
+- **Observations:**
+  - O modelo pode inventar o nome de um agente em `transfer_to_agent`: o ADK levanta `ValueError`, que viraria `500` na API. Decidir o tratamento na SI-01.10.
+  - O ADK avisa que o `App` transfere entre agentes sem `context_cache_config`. É só otimização de custo; nada foi configurado.
 
 ### SI-01.8 — Calcular as confirmações pendentes
 - **Status:** pending
