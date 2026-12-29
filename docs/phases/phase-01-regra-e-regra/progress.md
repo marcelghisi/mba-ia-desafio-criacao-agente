@@ -1,7 +1,7 @@
 # phase-01-regra-e-regra — Progress
 
 **Status:** in_progress
-**SIs:** 14/17 completed
+**SIs:** 15/17 completed
 
 ### SI-01.1 — Infra: preparar o projeto
 - **Status:** completed
@@ -108,9 +108,13 @@
   - `Morador` foi movido de `tests/test_api_conversa.py` para `tests/morador.py`, e o modelo falso ganhou `eco`. `tests/test_api_conversa.py` rodou de novo: 21 passing.
 
 ### SI-01.15 — Provar a continuidade após o reinício
-- **Status:** pending
-- **Tests:** —
-- **Observations:** none
+- **Status:** completed
+- **Tests:** 7 passing
+- **Observations:**
+  - Nenhum defeito revelado: o código do assistente não mudou nesta SI.
+  - O reinício foi testado com duas instâncias seguidas no mesmo processo de teste; parar com Ctrl+C e subir de novo o `uvicorn` fica para o fluxo do avaliador (SI-01.16).
+  - `tests/test_restauracao_api.py` rodou 6 vezes seguidas, sem falha intermitente.
+  - Um pedido pendente sobrevive à restauração e ainda pode ser aprovado, porque a restauração não toca nas sessões.
 
 ### SI-01.16 — Automatizar o fluxo do avaliador com o Gemini
 - **Status:** pending
