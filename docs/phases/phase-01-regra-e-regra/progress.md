@@ -1,7 +1,7 @@
 # phase-01-regra-e-regra — Progress
 
 **Status:** in_progress
-**SIs:** 8/17 completed
+**SIs:** 9/17 completed
 
 ### SI-01.1 — Infra: preparar o projeto
 - **Status:** completed
@@ -56,9 +56,12 @@
   - `montar_resposta` não confere se o `id` está pendente; a rota de confirmações precisa conferir antes (SI-01.12).
 
 ### SI-01.9 — Executar mensagens e aprovações
-- **Status:** pending
-- **Tests:** —
-- **Observations:** none
+- **Status:** completed
+- **Tests:** 9 passing
+- **Observations:**
+  - O arquivo de testes rodou 6 vezes seguidas, sem falha intermitente.
+  - A trava por sessão só vale dentro de um processo; a API não pode subir com vários workers.
+  - Se o modelo falhar, a exceção ainda sobe sem tratamento; isso é da SI-01.10.
 
 ### SI-01.10 — Tratar a falha do modelo
 - **Status:** pending
