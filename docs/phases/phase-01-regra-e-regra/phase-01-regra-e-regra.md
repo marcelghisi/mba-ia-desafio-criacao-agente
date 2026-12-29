@@ -765,26 +765,26 @@ SI-01.1 (root)
 
 ## Deliverables
 
-- [ ] SI-01.1 — Infra: preparar o projeto
-- [ ] SI-01.2 — Criar o banco do domínio e a restauração
-- [ ] SI-01.3 — Gravar reservas com exclusividade
-- [ ] SI-01.4 — Gravar autorizações de visitantes
-- [ ] SI-01.5 — Expor as tools de reservas
-- [ ] SI-01.6 — Expor as tools de visitantes
-- [ ] SI-01.7 — Montar o agente principal e os especialistas
-- [ ] SI-01.8 — Calcular as confirmações pendentes
-- [ ] SI-01.9 — Executar mensagens e aprovações
-- [ ] SI-01.10 — Tratar a falha do modelo
-- [ ] SI-01.11 — Subir a API com sessões e verificação
-- [ ] SI-01.12 — Expor mensagens e confirmações
-- [ ] SI-01.13 — Consultar o regulamento sob demanda
-- [ ] SI-01.14 — Provar isolamento e disputa pela API
-- [ ] SI-01.15 — Provar a continuidade após o reinício
-- [ ] SI-01.16 — Automatizar o fluxo do avaliador com o Gemini
-- [ ] SI-01.17 — Documentar e conferir em clone limpo
+- [x] SI-01.1 — Infra: preparar o projeto
+- [x] SI-01.2 — Criar o banco do domínio e a restauração
+- [x] SI-01.3 — Gravar reservas com exclusividade
+- [x] SI-01.4 — Gravar autorizações de visitantes
+- [x] SI-01.5 — Expor as tools de reservas
+- [x] SI-01.6 — Expor as tools de visitantes
+- [x] SI-01.7 — Montar o agente principal e os especialistas
+- [x] SI-01.8 — Calcular as confirmações pendentes
+- [x] SI-01.9 — Executar mensagens e aprovações
+- [x] SI-01.10 — Tratar a falha do modelo
+- [x] SI-01.11 — Subir a API com sessões e verificação
+- [x] SI-01.12 — Expor mensagens e confirmações
+- [x] SI-01.13 — Consultar o regulamento sob demanda
+- [x] SI-01.14 — Provar isolamento e disputa pela API
+- [x] SI-01.15 — Provar a continuidade após o reinício
+- [x] SI-01.16 — Automatizar o fluxo do avaliador com o Gemini
+- [x] SI-01.17 — Documentar e conferir em clone limpo
 
 **Full test suites** _(da raiz do repositório, onde fica o `pyproject.toml`)_:
 
-- [ ] Backend tests pass (`uv run pytest`)
-- [ ] Fluxo do avaliador com o Gemini real passa (`uv run --env-file .env python scripts/avaliador.py`)
-- [ ] Type/compilation checks pass (`uv run python -m compileall -q aurora scripts tests`)
+- [x] Backend tests pass (`uv run pytest`)
+- [x] Fluxo do avaliador com o Gemini real passa (`uv run --env-file .env python scripts/avaliador.py`)
+- [x] Type/compilation checks pass (`uv run python -m compileall -q aurora scripts tests`)

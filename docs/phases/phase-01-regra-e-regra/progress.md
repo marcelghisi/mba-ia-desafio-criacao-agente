@@ -1,6 +1,6 @@
 # phase-01-regra-e-regra — Progress
 
-**Status:** in_progress
+**Status:** completed
 **SIs:** 17/17 completed
 
 ### SI-01.1 — Infra: preparar o projeto
