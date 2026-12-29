@@ -1,7 +1,7 @@
 # phase-01-regra-e-regra — Progress
 
 **Status:** in_progress
-**SIs:** 2/17 completed
+**SIs:** 3/17 completed
 
 ### SI-01.1 — Infra: preparar o projeto
 - **Status:** completed
@@ -19,9 +19,10 @@
   - Restauração testada com outra conexão aberta no banco; com a API no ar, fica para a SI-01.15.
 
 ### SI-01.3 — Gravar reservas com exclusividade
-- **Status:** pending
-- **Tests:** —
-- **Observations:** none
+- **Status:** completed
+- **Tests:** 14 passing
+- **Observations:**
+  - Teste de disputa (20 threads) repetido mais 10 vezes, sem falha intermitente.
 
 ### SI-01.4 — Gravar autorizações de visitantes
 - **Status:** pending
