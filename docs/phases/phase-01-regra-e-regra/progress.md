@@ -1,7 +1,7 @@
 # phase-01-regra-e-regra — Progress
 
 **Status:** in_progress
-**SIs:** 5/17 completed
+**SIs:** 6/17 completed
 
 ### SI-01.1 — Infra: preparar o projeto
 - **Status:** completed
@@ -37,8 +37,8 @@
   - Datas passadas são aceitas: o enunciado deixa essa regra fora do escopo.
 
 ### SI-01.6 — Expor as tools de visitantes
-- **Status:** pending
-- **Tests:** —
+- **Status:** completed
+- **Tests:** 13 passing
 - **Observations:** none
 
 ### SI-01.7 — Montar o agente principal e os especialistas
