@@ -1,7 +1,7 @@
 # phase-01-regra-e-regra — Progress
 
 **Status:** in_progress
-**SIs:** 4/17 completed
+**SIs:** 5/17 completed
 
 ### SI-01.1 — Infra: preparar o projeto
 - **Status:** completed
@@ -30,9 +30,11 @@
 - **Observations:** none
 
 ### SI-01.5 — Expor as tools de reservas
-- **Status:** pending
-- **Tests:** —
-- **Observations:** none
+- **Status:** completed
+- **Tests:** 39 passing
+- **Observations:**
+  - Criado também `aurora/tools/__init__.py`; `tests/conftest.py` ganhou o contexto falso que as tools recebem nos testes.
+  - Datas passadas são aceitas: o enunciado deixa essa regra fora do escopo.
 
 ### SI-01.6 — Expor as tools de visitantes
 - **Status:** pending
