@@ -1,7 +1,7 @@
 # phase-01-regra-e-regra — Progress
 
 **Status:** in_progress
-**SIs:** 3/17 completed
+**SIs:** 4/17 completed
 
 ### SI-01.1 — Infra: preparar o projeto
 - **Status:** completed
@@ -25,8 +25,8 @@
   - Teste de disputa (20 threads) repetido mais 10 vezes, sem falha intermitente.
 
 ### SI-01.4 — Gravar autorizações de visitantes
-- **Status:** pending
-- **Tests:** —
+- **Status:** completed
+- **Tests:** 9 passing
 - **Observations:** none
 
 ### SI-01.5 — Expor as tools de reservas
